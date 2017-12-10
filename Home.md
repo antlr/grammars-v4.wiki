@@ -7,15 +7,15 @@ A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will
 
 ## FAQ
 
-# What are the licensing terms for Grammars-v4?
+### What are the licensing terms for Grammars-v4?
 
 There is no single license for the grammars, each grammar has it's own license.  Check inside the grammar files for licensing terms
 
-# My PR was rejected! Why?!
+### My PR was rejected! Why?!
 
 If your PR breaks the existing tests, it will be rejected.  Additionally, we ask that any incremental changes made to grammar files have examples contributed to the /examples directory for that grammar to ensure that future changes to the grammars don't introduce regressions
 
-# Are there examples of how to use the grammars?
+### Are there examples of how to use the grammars?
 
 Look here
 
