@@ -22,6 +22,12 @@ Look here
 * [Java Example](https://github.com/teverett/antlr4example)
 * [C++ Example](https://github.com/teverett/antlr4-cpp-example) 
 
+### How do i test the grammars?
+
+```
+mvn clean test
+```
+
 
 
 
