@@ -1,7 +1,7 @@
 
 # Welcome to the grammars-v4
 
-Grammars-v4 is a collection of antrl4 grammars contributed by authors around the world. Grammars-v4 uses [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin) and [travis](https://travis-ci.org/) to ensure that all grammars on the tree compile properly with Antlr4. Additionally each grammar has a directory of examples which antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin) uses to ensure that the grammars on the source tree can parse example without errors.
+Grammars-v4 is a collection of antrl4 grammars contributed by authors around the world. Grammars-v4 uses [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin) and [travis](https://travis-ci.org/) to ensure that all grammars on the tree compile properly with Antlr4. Additionally each grammar has a directory of examples which [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin) uses to ensure that the grammars on the source tree can parse example without errors.
 
 A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will compile properly with Antlr4, and has been validated against some example inputs.
 
