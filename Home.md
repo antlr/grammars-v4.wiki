@@ -46,7 +46,6 @@ Use download-maven-plugin
 </plugin>
 ```
 
-```
 ### How do i test the grammars?
 
 ```
