@@ -9,7 +9,7 @@ A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will
 
 ### What are the licensing terms for Grammars-v4?
 
-There is no single license for the grammars, each grammar has it's own license.  Check inside the grammar files for licensing terms
+There is no single license for the grammars, each grammar has its own license.  Check inside the grammar files for licensing terms
 
 ### My PR was rejected! Why?!
 
@@ -22,6 +22,31 @@ Look here
 * [Java Example](https://github.com/teverett/antlr4example)
 * [C++ Example](https://github.com/teverett/antlr4-cpp-example) 
 
+### How can I download grammars from the github page in a maven build?
+
+Use download-maven-plugin
+```
+<plugin>
+	<groupId>com.googlecode.maven-download-plugin</groupId>
+	<artifactId>download-maven-plugin</artifactId>
+	<version>1.4.0</version>
+	<executions>
+		<execution>
+			<phase>generate-sources</phase>
+			<goals>
+				<goal>wget</goal>
+			</goals>
+			<configuration>
+				<url>https://raw.githubusercontent.com/antlr/grammars-v4/master/arithmetic/arithmetic.g4</url>
+				<outputFileName>arithmetic.g4</outputFileName>
+				<outputDirectory>src/main/antlr4/com/khubla/antlr4example/</outputDirectory>
+			</configuration>
+		</execution>
+	</executions>
+</plugin>
+```
+
+```
 ### How do i test the grammars?
 
 ```
