@@ -13,7 +13,7 @@ There is no single license for the grammars, each grammar has its own license.  
 
 ### My PR was rejected! Why?!
 
-If your PR breaks the existing tests, it will be rejected.  Additionally, we ask that any incremental changes made to grammar files have examples contributed to the /examples directory for that grammar to ensure that future changes to the grammars don't introduce regressions
+If your PR breaks the existing tests, it will be rejected.  Additionally, we ask that any incremental changes made to grammar files have examples contributed to the `/examples` directory for that grammar to ensure that future changes to the grammars don't introduce regressions
 
 ### Are there examples of how to use the grammars?
 
