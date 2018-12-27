@@ -22,6 +22,10 @@ Look here
 * [Java Example](https://github.com/teverett/antlr4example)
 * [C++ Example](https://github.com/teverett/antlr4-cpp-example) 
 
+### Is there a coding standard for Antlr4 grammars?
+
+There is no official standard. However, there is a formatter that most grammars use: [Antlr4Formatter](https://github.com/antlr/Antlr4Formatter)
+
 ### How can I download grammars from the github page in a maven build?
 
 Use download-maven-plugin
