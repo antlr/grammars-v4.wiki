@@ -26,6 +26,8 @@ Look here
 
 There is no official standard. However, there is a formatter that most grammars use: [Antlr4Formatter](https://github.com/antlr/Antlr4Formatter)
 
+Typically, grammar files use 3 spaces for indents.
+
 ### How can I download grammars from the github page in a maven build?
 
 Use download-maven-plugin
