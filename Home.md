@@ -11,6 +11,10 @@ A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will
 
 There is no single license for the grammars, each grammar has its own license.  Check inside the grammar files for licensing terms
 
+### There is no grammar for the language or file format I need. What do I do?
+
+You are welcome to submit an issue ticket, and contributions to the grammars tree are welcome also.
+
 ### My PR was rejected! Why?!
 
 If your PR breaks the existing tests, it will be rejected.  Additionally, we ask that any incremental changes made to grammar files have examples contributed to the `/examples` directory for that grammar to ensure that future changes to the grammars don't introduce regressions
