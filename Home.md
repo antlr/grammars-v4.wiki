@@ -34,7 +34,7 @@ Typically, grammar files use 3 spaces for indents.
 
 ### How can I use Antlr to parse binary files?
 
-There is an example at (/tcpheader/)[https://github.com/antlr/grammars-v4/tree/master/tcpheader]
+There is an example at [/tcpheader/](https://github.com/antlr/grammars-v4/tree/master/tcpheader)
 
 ### How can I download grammars from the github page in a maven build?
 
