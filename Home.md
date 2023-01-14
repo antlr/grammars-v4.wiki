@@ -1,9 +1,18 @@
 
 # Welcome to the grammars-v4
 
-Grammars-v4 is a collection of antrl4 grammars contributed by authors around the world. Grammars-v4 uses [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin) and [travis](https://travis-ci.org/) to ensure that all grammars on the tree compile properly with Antlr4. Additionally each grammar has a directory of examples which [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin) uses to ensure that the grammars on the source tree can parse examples without errors.
+Grammars-v4 is a collection of antrl4 grammars contributed by authors around the world.
+Grammars-v4 uses [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin),
+a number of scripts in the [_scripts directory](https://github.com/antlr/grammars-v4/tree/master/_scripts),
+and [Github Actions](https://github.com/features/actions) to ensure that all grammars
+on the tree build and parse input files properly with Antlr4.
+Each grammar has a directory of examples, which contains input files, and the expected output from the
+parse (parse errors contained in `.errors` files; parse tree of the input contained in `.tree` files).
+Testing is performed across: Ubuntu, macOS, and Windows operating systems; Cpp (C++), CSharp (C#),
+Dart (Dart2), Go, Java, JavaScript, PHP, and Python3 targets; Bash and Powershell environments.
 
-A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will compile properly with Antlr4, and has been validated against some example inputs.
+A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will compile properly with
+Antlr4, and has been validated against some example inputs.
 
 ## FAQ
 
@@ -17,7 +26,7 @@ You are welcome to submit an issue ticket, and contributions to the grammars tre
 
 ### My PR was rejected! Why?!
 
-If your PR breaks the existing tests, it will be rejected.  Additionally, we ask that any incremental changes made to grammar files have examples contributed to the `/examples` directory for that grammar to ensure that future changes to the grammars don't introduce regressions
+If your PR breaks the existing tests, it will be rejected. Additionally, we ask that any incremental changes made to grammar files have examples contributed to the `/examples` directory for that grammar to ensure that future changes to the grammars don't introduce regressions.
 
 ### Are there examples of how to use the grammars?
 
@@ -60,12 +69,17 @@ Use download-maven-plugin
 </plugin>
 ```
 
-### How do i test the grammars?
+### How do I test the grammars?
 
-```
-mvn clean test
-```
+#### Using Maven
+1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
+1) Make sure you have Maven installed. [See the documentation.](https://maven.apache.org/)
+1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
+1) Execute ```mvn clean test```.
 
-
-
-
+#### Using Trgen
+1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
+1) Make sure you have the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
+1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
+1) `trgen -t _target_`.
+1) Using Bash: `make; make test`. Using Powershell: `pwsh build.sh; pwsh test.ps1`.
