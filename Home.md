@@ -81,5 +81,6 @@ Use download-maven-plugin
 1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
 1) Make sure you have the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
 1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
-1) `trgen -t _target_`.
-1) Using Bash: `make; make test`. Using Powershell: `pwsh build.sh; pwsh test.ps1`.
+1) `trgen -t _target_`, where `_target_` is `Antlr4cs`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, or `TypeScript`.
+1) In a Bash prompt, type `make; make test`. Or, in a Powershell prompt, type `pwsh build.sh; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files.
+1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
