@@ -71,16 +71,18 @@ Use download-maven-plugin
 
 ### How do I test the grammars?
 
-#### Using Maven
+#### Using Maven (Java only)
 1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
 1) Make sure you have Maven installed. [See the documentation.](https://maven.apache.org/)
 1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
 1) Execute ```mvn clean test```.
 
-#### Using Trgen
-1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
-1) Make sure you have the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
-1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
+#### Using Trgen (all targets)
+1) Install dotnet version 7.
+1) Install target-specific support, e.g., G++, Dart, Go, etc.
+1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
+1) `git clone https://github.com/antlr/grammars-v4.git`
+1) `cd grammars-v4` (the root directory), or to a grammar `cd grammars-v4/java/java`.
 1) `trgen -t _target_`, where `_target_` is `Antlr4cs`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, or `TypeScript`.
 1) In a Bash prompt, type `make; make test`. Or, in a Powershell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files.
 1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
