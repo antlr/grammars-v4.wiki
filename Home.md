@@ -6,7 +6,7 @@ Grammars-v4 uses [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-m
 a number of scripts in the [_scripts directory](https://github.com/antlr/grammars-v4/tree/master/_scripts),
 and [Github Actions](https://github.com/features/actions) to ensure that all grammars
 on the tree build and parse input files properly with Antlr4.
-Each grammar has a directory of examples, which contains input files, and the expected output from the
+Each grammar has a directory of examples, which contains input files and the expected output from the
 parse (parse errors contained in `.errors` files; parse tree of the input contained in `.tree` files).
 Testing is performed across: Ubuntu, macOS, and Windows operating systems; Cpp (C++), CSharp (C#),
 Dart (Dart2), Go, Java, JavaScript, PHP, and Python3 targets; Bash and Powershell environments.
@@ -18,11 +18,13 @@ Antlr4, and has been validated against some example inputs.
 
 ### What are the licensing terms for Grammars-v4?
 
-There is no single license for the grammars, each grammar has its own license.  Check inside the grammar files for licensing terms
+There is no single license for the grammars; each grammar has its own license.  Check inside the grammar files for licensing terms.
 
 ### There is no grammar for the language or file format I need. What do I do?
 
-You are welcome to submit an issue ticket, and contributions to the grammars tree are welcome also.
+You are welcome to submit an issue ticket, and contributions to the grammars tree are also welcome.
+
+If you add a grammar, you should add a pom.xml, desc.xml, an examples/ directory to test it, and a readme.md to document the grammar.
 
 ### My PR was rejected! Why?!
 
