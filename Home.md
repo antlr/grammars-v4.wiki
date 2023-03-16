@@ -2,7 +2,7 @@
 # Welcome to the grammars-v4
 
 Grammars-v4 is a collection of antrl4 grammars contributed by authors around the world.
-Grammars-v4 uses [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin),
+Grammars-v4 uses [trgen](https://github.com/kaby76/Domemtech.Trash/tree/main/src/trgen), [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin),
 a number of scripts in the [_scripts directory](https://github.com/antlr/grammars-v4/tree/master/_scripts),
 and [Github Actions](https://github.com/features/actions) to ensure that all grammars
 on the tree build and parse input files properly with Antlr4.
@@ -24,7 +24,7 @@ There is no single license for the grammars; each grammar has its own license.  
 
 You are welcome to submit an issue ticket, and contributions to the grammars tree are also welcome.
 
-If you add a grammar, you should add a pom.xml, desc.xml, an examples/ directory to test it, and a readme.md to document the grammar.
+If you add a grammar, you should add a desc.xml, an examples/ directory to test it, and a readme.md to document the grammar.
 
 ### My PR was rejected! Why?!
 
@@ -73,18 +73,20 @@ Use download-maven-plugin
 
 ### How do I test the grammars?
 
+#### Using Trgen (all targets)
+1) Install dotnet version 7.
+1) Install target-specific support, e.g., G++, Dart, Go, etc.
+1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
+1) `git clone https://github.com/antlr/grammars-v4.git`
+1) `cd grammars-v4/<grammar-of-your-choice>`. E.g., `cd grammars-v4/java/java`.
+1) `trgen`. This will create a driver for all implemented targets that work with the grammar. See the desc.xml file for this list.
+1) `cd Generated-<target-of-your-choice>`. E.g., `cd Generated-CSharp`.
+1) In a Bash prompt, type `make; make test`. Or, in a Powershell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files.
+1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
+
 #### Using Maven (Java only)
 1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
 1) Make sure you have Maven installed. [See the documentation.](https://maven.apache.org/)
 1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
 1) Execute ```mvn clean test```.
 
-#### Using Trgen (all targets)
-1) Install dotnet version 7.
-1) Install target-specific support, e.g., G++, Dart, Go, etc.
-1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
-1) `git clone https://github.com/antlr/grammars-v4.git`
-1) `cd grammars-v4` (the root directory), or to a grammar `cd grammars-v4/java/java`.
-1) `trgen -t _target_`, where `_target_` is `Antlr4cs`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, or `TypeScript`.
-1) In a Bash prompt, type `make; make test`. Or, in a Powershell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files.
-1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
