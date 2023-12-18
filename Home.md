@@ -1,18 +1,10 @@
-
 # Welcome to the grammars-v4
 
-Grammars-v4 is a collection of antrl4 grammars contributed by authors around the world.
-Grammars-v4 uses [trgen](https://github.com/kaby76/Domemtech.Trash/tree/main/src/trgen), [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin),
-a number of scripts in the [_scripts directory](https://github.com/antlr/grammars-v4/tree/master/_scripts),
-and [Github Actions](https://github.com/features/actions) to ensure that all grammars
-on the tree build and parse input files properly with Antlr4.
-Each grammar has a directory of examples, which contains input files and the expected output from the
-parse (parse errors contained in `.errors` files; parse tree of the input contained in `.tree` files).
-Testing is performed across: Ubuntu, macOS, and Windows operating systems; Cpp (C++), CSharp (C#),
-Dart (Dart2), Go, Java, JavaScript, PHP, and Python3 targets; Bash and Powershell environments.
+The `grammars-v4` repository is a collection of ANTLR4 grammars contributed by authors around the world. Grammars-v4 uses [trgen](https://github.com/kaby76/Domemtech.Trash/tree/main/src/trgen), [antlr4test-maven-plugin](https://github.com/antlr/antlr4test-maven-plugin), a number of scripts in the [_scripts directory](https://github.com/antlr/grammars-v4/tree/master/_scripts), and [Github Actions](https://github.com/features/actions) to ensure that all grammars on the tree build and parse input files properly with ANTLR4.
 
-A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will compile properly with
-Antlr4, and has been validated against some example inputs.
+Each grammar has a directory of examples, which contains input files and the expected output from the parse (parse errors contained in `.errors` files; parse tree of the input contained in `.tree` files). Testing is performed across: Ubuntu, macOS, and Windows operating systems; **Cpp** (C++), **CSharp** (C#), **Dart** (Dart2), **Go**, **Java**, **JavaScript**, **PHP**, and **Python3** targets; **Bash** and **Powershell** environments.
+
+A core value of grammars-v4 is that any grammar downloaded from grammars-v4 will compile properly with ANTLR4, and has been validated against some example inputs.
 
 ## FAQ
 
@@ -37,13 +29,19 @@ Look here
 * [Java Example](https://github.com/teverett/antlr4example)
 * [C++ Example](https://github.com/teverett/antlr4-cpp-example) 
 
-### Is there a coding standard for Antlr4 grammars?
+### Is there a coding standard for ANTLR4 grammars?
 
-There is no official standard. However, there is a formatter that most grammars use: [Antlr4Formatter](https://github.com/antlr/Antlr4Formatter)
+All grammars in the repository are formatted according to common rules. Formatting is tested for each PR and if that fails the PR is rejected. The tool used to format an ANTLR4 grammar is [antlr-format](https://github.com/mike-lischke/antlr-format). You need [Node.js](https://nodejs.org/en) installed to run it.
 
-Typically, grammar files use 3 spaces for indents.
+All grammars in the repository contain formatting options that mirror the common rules. These options must not be changed in a PR, unless the maintainers change these rules and reformat the entire repository again.
 
-### How can I use Antlr to parse binary files?
+New grammars usually do not contain these formatting options. You can either copy them from an existing grammar or let the `antlr-format` tool add them for you. Consult the readme of the [antlr-format](https://github.com/mike-lischke/antlr-format/blob/main/cli/ReadMe.md) terminal tool how to run it and read the [Configuration](https://github.com/mike-lischke/antlr-format/blob/main/doc/formatting.md#configuration) section for details of the config file to use, to prepare your new grammar for a PR. Existing grammars don't need a config file (they have all options as comments), which look like:
+
+```
+// $antlr-format alignTrailingComments true, columnLimit 150, useTab false ...
+```
+
+### How can I use ANTLR4 to parse binary files?
 
 There is an example at [/tcpheader/](https://github.com/antlr/grammars-v4/tree/master/tcpheader)
 
