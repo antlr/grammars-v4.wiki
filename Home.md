@@ -72,7 +72,7 @@ Use download-maven-plugin
 ### How do I test the grammars?
 
 #### Using Trgen (all targets)
-1) Install dotnet version 7.
+1) Install dotnet version 8.
 1) Install target-specific support, e.g., G++, Dart, Go, etc.
 1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
 1) `git clone https://github.com/antlr/grammars-v4.git`
