@@ -18,6 +18,14 @@ You are welcome to submit an issue ticket, and contributions to the grammars tre
 
 If you add a grammar, you should add a desc.xml, an examples/ directory to test it, and a readme.md to document the grammar.
 
+### What is required to submit a grammar?
+
+* You need to place the grammar in a directory that is appropriately named.
+* In that directory (aka "the root directory for the grammar"), add .g4's, desc.xml, examples in directory `examples/`. Please include a readme.md with notes on the source for the grammar, version information, copyrights, authorship, etc.
+* You can make the grammar combined (one .g4) or split (two .g4's). If combined, the grammar and file name must be identical. **Do not add "Parser" to the name for a combined grammar. If Split, the name of the lexer must end in "Lexer" and the parser end in "Parser".**
+* Actions or semantic predicates are ok if necessary for defining syntax. It is best if you use ["target agnostic format"](https://github.com/antlr/antlr4/blob/master/doc/target-agnostic-grammars.md).
+* Make sure you have tested the grammar for Java.
+
 ### My PR was rejected! Why?!
 
 If your PR breaks the existing tests, it will be rejected. Additionally, we ask that any incremental changes made to grammar files have examples contributed to the `/examples` directory for that grammar to ensure that future changes to the grammars don't introduce regressions.
