@@ -81,6 +81,7 @@ Use download-maven-plugin
 
 #### Using Trgen (all targets)
 1) Install dotnet version 8.
+1) Install "antlr4-tools". `pip install antlr4-tools`. See https://github.com/antlr/antlr4-tools
 1) Install target-specific support, e.g., G++, Dart, Go, etc.
 1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
 1) `git clone https://github.com/antlr/grammars-v4.git`
