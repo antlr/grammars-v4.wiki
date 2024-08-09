@@ -97,3 +97,92 @@ Use download-maven-plugin
 1) `cd grammars-v4` (the root directory), or to a grammar ```cd grammars-v4/java/java```.
 1) Execute ```mvn clean test```.
 
+### How do I add testing to a new grammar?
+If you want to add a grammar to the repo, you will need to create two .XML files and place
+them in the directory containing your .g4's.
+
+#### pom.xml for Maven testing
+This file is for the [Antlr Maven Tester](https://github.com/antlr/antlr4test-maven-plugin).
+This tester only tests the Java target.
+```
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<artifactId>abb</artifactId>
+	<packaging>jar</packaging>
+	<name>abb grammar</name>
+	<parent>
+		<groupId>org.antlr.grammars</groupId>
+		<artifactId>grammarsv4</artifactId>
+		<version>1.0-SNAPSHOT</version>
+	</parent>
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.antlr</groupId>
+				<artifactId>antlr4-maven-plugin</artifactId>
+				<version>${antlr.version}</version>
+				<configuration>
+					<sourceDirectory>${basedir}</sourceDirectory>
+					<includes>
+					   <include>abbParser.g4</include>
+					   <include>abbLexer.g4</include>
+					</includes>
+					<visitor>true</visitor>
+					<listener>true</listener>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>antlr4</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
+				<groupId>com.khubla.antlr</groupId>
+				<artifactId>antlr4test-maven-plugin</artifactId>
+				<version>${antlr4test-maven-plugin.version}</version>
+				<configuration>
+					<verbose>false</verbose>
+					<showTree>false</showTree>
+					<entryPoint>module_</entryPoint>
+					<grammarName>abb</grammarName>
+					<packageName></packageName>
+					<exampleFiles>examples/</exampleFiles>
+				</configuration>
+				<executions>
+					<execution>
+						<goals>
+							<goal>test</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+		</plugins>
+	</build>
+</project>
+```
+
+Make sure the `<includes>` element only lists the top-level .g4's of the grammar. Do not include
+"import" grammars. The `<entryPoint>` must be the start rule, which should have EOF as the last symbol
+in the right-hand side. The `<packageName>` must be empty because the concept of a "package" does not
+have meaning across all targets.
+
+#### desc.xml for trgen testing
+[trgen](https://github.com/kaby76/Trash/tree/main/src/trgen) is now used to test all grammars across all targets and OSes.
+```
+<?xml version="1.0" encoding="UTF-8" ?>
+<desc xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="../_scripts/desc.xsd">
+   <targets>Antlr4ng;CSharp;Cpp;Dart;Go;Java;JavaScript;PHP;Python3;TypeScript</targets>
+   <inputs>examples/**/*.sys</inputs>
+</desc>
+```
+The `<targets>` element specifies all targets to test. If the grammar is target-specific, then you should try to write ports for
+as many targets as possible. Alternatively, limit the list of targets to what the grammar can work with. The `<inputs>` element
+indicates the path to the input files to test. Globbing and wildcards are optional. You may need to add the `<targets>` and
+`<inputs>` to a specific `<test>` element if the grammar performance is very poor for certain targets.
+Other elements you may want to use are:
+* `<entry-point>` to specify a specific entry point.
+* `<grammar-files>` to specify top-level .g4 files.
+* `<grammar-name>` to specify a specific grammar to avoid confusion of which grammar to test if there are multiple top-level grammars.
