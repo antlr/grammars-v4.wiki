@@ -79,6 +79,24 @@ Use download-maven-plugin
 
 ### How do I test the grammars?
 
+#### Manually
+This is the least desirable method to test a grammar because the
+Antlr4 website does not give very good instructions on how to write a program
+then build it. It is best that you use [trgen](https://github.com/kaby76/Trash/tree/main/src/trgen) to generate
+a complete, functioning program from templates.
+
+However, if you insist, do the following:
+1) Clone this repo and cd to the directory of the grammar you want to use.
+1) Verify the desc.xml contains in the `<targets>` element that the target for this grammar works.
+1) Copy any files from the directory named after the target to the root directory for the grammar. For example, for the [cpp grammar](https://github.com/antlr/grammars-v4/tree/feb9e9e082842d9cafed1e1558e9d1aad7052b87/cpp), copy the files in the [CSharp directory](https://github.com/antlr/grammars-v4/tree/feb9e9e082842d9cafed1e1558e9d1aad7052b87/cpp/CSharp) to the directory that contains .g4's.
+1) If a `transformGrammars.py` file exists, then run `python3 transformGrammars.py`. This performs
+modifications to the grammar that are specifically for the target.
+1) Generate the parser and lexer recognizer files manually via `antlr4 -Dlanguage=<target> *.g4`, e.g., `antlr4 -Dlanguage=CSharp CPP14Lexer.g4 CPP14Parser.g4`.
+1) Follow the steps in the webpage [Runtime Libraries and Code Generation Targets](https://github.com/antlr/antlr4/blob/master/doc/targets.md) to write a driver program.
+1) Build your program.
+
+It is very likely that you will have problems. You will need to resolve these issues yourself.
+
 #### Using Trgen (all targets)
 1) Install dotnet version 8.
 1) Install "antlr4-tools". `pip install antlr4-tools`. See https://github.com/antlr/antlr4-tools
