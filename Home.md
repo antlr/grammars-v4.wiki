@@ -204,3 +204,10 @@ Other elements you may want to use are:
 * `<entry-point>` to specify a specific entry point.
 * `<grammar-files>` to specify top-level .g4 files.
 * `<grammar-name>` to specify a specific grammar to avoid confusion of which grammar to test if there are multiple top-level grammars.
+
+#### Finding issues in your grammar
+When you create a PR, the grammar that changed is tested thoroughly. Please check the "static checks"
+to see what the tools found.
+* Useless parentheses.
+* Improperly formatted grammars.
+* Ambiguities.
