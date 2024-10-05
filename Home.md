@@ -207,7 +207,7 @@ Other elements you may want to use are:
 
 #### Finding issues in your grammar
 When you create a PR, the grammar that changed is tested thoroughly. Please check the "static checks"
-to see what the tools found.
+in the Github Action for the PR to see what the tools find, including:
 * Useless parentheses.
 * Improperly formatted grammars.
 * Ambiguities.
