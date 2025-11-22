@@ -104,7 +104,7 @@ It is very likely that you will have problems. You will need to resolve these is
 1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
 1) `git clone https://github.com/antlr/grammars-v4.git`
 1) `cd grammars-v4/<grammar-of-your-choice>`. E.g., `cd grammars-v4/java/java`.
-1) `trgen -t <target>`, where `<target>` is one of `Antlr4ng`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, `TypeScript`. This will create a driver for the target. (Note: if you type `trgen` with the `-t` option, it will create drivers for all *functioning* targets for the grammar. See the desc.xml file for this list.)
+1) `trgen -t <target>`, where `<target>` is one of `Antlr4ng`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, `TypeScript`. This will create a driver for the target. (Note: if you type `trgen` without the `-t` option, it will create drivers for all *functioning* targets for the grammar. See the desc.xml file for this list.)
 1) `cd Generated-<target-of-your-choice>`. E.g., `cd Generated-CSharp`.
 1) In a Bash prompt, type `bash build.sh; bash test.sh`. Or, in a Powershell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files. To parse individual files, type `bash run.sh <your-file>` or `pwsh run.ps1 <your-file>`.
 1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
