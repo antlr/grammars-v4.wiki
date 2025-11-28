@@ -108,6 +108,7 @@ It is very likely that you will have problems. You will need to resolve these is
 1) `cd Generated-<target-of-your-choice>`. E.g., `cd Generated-CSharp`.
 1) In a Bash prompt, type `bash build.sh; bash test.sh`. Or, in a Powershell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files. To parse individual files, type `bash run.sh <your-file>` or `pwsh run.ps1 <your-file>`.
 1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
+1) For the CSharp target only, there is an additional test script called `test-ambiguity.sh` that will identify any ambiguous rules (where an input string exists with multiple valid parse trees, which could lead to unintended behaviour and longer parse times due to backtracking, and should therefore be avoided).
 
 #### Using Maven (Java only)
 1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
