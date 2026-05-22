@@ -212,3 +212,8 @@ in the Github Action for the PR to see what the tools find, including:
 * Useless parentheses.
 * Improperly formatted grammars.
 * Ambiguities.
+
+#### Are there build artifacts to use for grammars-v4?
+This repo has a weekly build to produce a combined .jar of all grammars for the Java target.
+You can find the builds at https://github.com/antlr/grammars-v4/actions/workflows/weekly-jar.yml. There are
+no equivalent artifacts for other targets.
