@@ -98,17 +98,17 @@ modifications to the grammar that are specifically for the target.
 It is very likely that you will have problems. You will need to resolve these issues yourself.
 
 #### Using Trgen (all targets)
-1) Install dotnet version 8.
+1) Install dotnet version 10.
 1) Install "antlr4-tools". `pip install antlr4-tools`. See https://github.com/antlr/antlr4-tools
 1) Install target-specific support, e.g., G++, Dart, Go, etc.
 1) Install the [Trash toolkit](https://github.com/kaby76/Domemtech.Trash) installed. [See the documentation.](https://github.com/kaby76/Domemtech.Trash#install)
 1) `git clone https://github.com/antlr/grammars-v4.git`
 1) `cd grammars-v4/<grammar-of-your-choice>`. E.g., `cd grammars-v4/java/java`.
-1) `trgen -t <target>`, where `<target>` is one of `Antlr4ng`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, `TypeScript`. This will create a driver for the target. (Note: if you type `trgen` without the `-t` option, it will create drivers for all *functioning* targets for the grammar. See the desc.xml file for this list.)
+1) `trash gen -t <target>`, where `<target>` is one of `Antlr4ng`, `Cpp`, `CSharp`, `Dart`, `Go`, `Java`, `JavaScript`, `PHP`, `Python3`, `TypeScript`. This will create a driver for the target. (Note: if you type `trgen` without the `-t` option, it will create drivers for all *functioning* targets for the grammar. See the desc.xml file for this list.)
 1) `cd Generated-<target-of-your-choice>`. E.g., `cd Generated-CSharp`.
-1) In a Bash prompt, type `bash build.sh; bash test.sh`. Or, in a Powershell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files. To parse individual files, type `bash run.sh <your-file>` or `pwsh run.ps1 <your-file>`.
+1) In a Bash prompt, type `bash build.sh; bash test.sh`. Or, in a PowerShell prompt, type `pwsh build.ps1; pwsh test.ps1`. The scripts create temporary files used in the build. Use `git clean -f` to remove these files. To parse individual files, type `bash run.sh <your-file>` or `pwsh run.ps1 <your-file>`.
 1) Tests create .errors and .tree files automatically. If you want, you can check these in for testing across targets and OSes.
-1) For the CSharp target only, there is an additional test script called `test-ambiguity.sh` that will identify any ambiguous rules (where an input string exists with multiple valid parse trees, which could lead to unintended behaviour and longer parse times due to backtracking, and should therefore be avoided).
+1) For the C # target only, there is an additional test script called `test-ambiguity.sh` that will identify any ambiguous rules (where an input string exists with multiple valid parse trees, which could lead to unintended behavior and longer parse times due to backtracking, and should therefore be avoided).
 
 #### Using Maven (Java only)
 1) Clone grammars-v4. ```git clone https://github.com/antlr/grammars-v4.git```
