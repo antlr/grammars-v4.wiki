@@ -16,7 +16,7 @@ There is no single license for the grammars; each grammar has its own license.  
 
 You are welcome to submit an issue ticket, and contributions to the grammars tree are also welcome.
 
-If you add a grammar, you should add a desc.xml, an examples/ directory to test it, and a readme.md to document the grammar.
+If you add a grammar, you should add a desc.xml, an examples/ directory to test it, and a readme.md to document the grammar. For a description of the desc.xml file, see [desc.xsd](https://github.com/kaby76/Trash/blob/24429a0a0b4044fe643d77ba71fcbbfa72ba7da1/desc.xsd).
 
 ### What is required to submit a grammar?
 
